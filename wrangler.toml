@@ -1,0 +1,16 @@
+name = "live-training"
+main = "worker/index.ts"
+compatibility_date = "2025-10-01"
+
+# Static SvelteKit build. Requests that match no file fall through to the Worker (/ws).
+[assets]
+directory = "./build"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "COURSE"
+class_name = "Course"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Course"]
