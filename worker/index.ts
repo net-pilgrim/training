@@ -177,13 +177,18 @@ export class Course extends DurableObject<Env> {
         }
         break;
       }
-const TOOLS = new Set(['pen', 'highlighter', 'arrow', 'rect', 'ellipse', 'line']);
+const TOOLS = new Set(['pen', 'highlighter', 'arrow', 'rect', 'ellipse', 'line', 'text']);
 
       case 'stroke': {
         if (!boss || !Array.isArray(m.s?.p) || m.s.p.length > 4000) return;
         const k = TOOLS.has(m.s.k) ? m.s.k : 'pen';
         const seed = num(m.s.seed, 1, 2_147_483_647, 1);
-        const s = { k, c: clip(m.s.c, 16), w: Math.min(0.05, Number(m.s.w) || 0.004), p: m.s.p.map(Number), seed };
+        let s: any = { k, c: clip(m.s.c, 16), w: Math.min(0.05, Number(m.s.w) || 0.004), p: m.s.p.map(Number), seed };
+        if (k === 'text') {
+          const text = clip(m.s.text, 500).trim();
+          if (!text) return;
+          s.text = text;
+        }
         const page = num(m.page, 0, 500);
         this.sql.exec(`INSERT INTO strokes (page, data) VALUES (?, ?)`, page, JSON.stringify(s));
         this.broadcast({ t: 'stroke', page, s }, { except: ws });

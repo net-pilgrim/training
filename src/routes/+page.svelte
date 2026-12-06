@@ -27,7 +27,8 @@
     { id: 'arrow', label: 'Arrow' },
     { id: 'rect', label: 'Box' },
     { id: 'ellipse', label: 'Oval' },
-    { id: 'line', label: 'Line' }
+    { id: 'line', label: 'Line' },
+    { id: 'text', label: 'Text' }
   ];
   const widths = [
     { w: 0.0025, label: 'S' },
